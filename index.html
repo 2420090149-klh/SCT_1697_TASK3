@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nebula Quiz - Ultimate Trivia Experience</title>
+  <meta name="description" content="An interactive, beautifully animated trivia quiz game featuring diverse question types, high scores, and sound effects.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Background Blobs -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="canvas-confetti"></canvas>
+
+  <div class="app-container">
+    <!-- Global Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-accent">Nebula</span> Quiz
+      </div>
+      <div class="header-actions">
+        <!-- Sound Toggle -->
+        <button id="toggle-sound" class="icon-btn" aria-label="Toggle Sound">
+          <svg class="sound-on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <svg class="sound-off hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+        <!-- Theme Toggle (Custom Colors) -->
+        <button id="toggle-theme" class="icon-btn" aria-label="Toggle Theme">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Start / Splash Screen -->
+    <section id="start-screen" class="view-section active">
+      <div class="hero-content">
+        <h1 class="animate-gradient">Expand Your Mind</h1>
+        <p class="subtitle">Challenge yourself with dynamic trivia across multiple subjects. Select a category or import your own quiz to begin.</p>
+      </div>
+
+      <!-- Categories Grid -->
+      <div class="category-grid">
+        <div class="category-card" data-category="science">
+          <div class="card-icon science-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2.5 3.19-2.5 5.5h20c0-2.31-1-4.24-2.5-5.5"></path><path d="M12 2v14"></path><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path><path d="M8 10h8"></path></svg>
+          </div>
+          <h3>Science</h3>
+          <p>Physics, Chemistry, Biology & Earth sciences.</p>
+          <span class="card-badge">5 Questions</span>
+        </div>
+
+        <div class="category-card" data-category="tech">
+          <div class="card-icon tech-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </div>
+          <h3>Technology</h3>
+          <p>Computer science, programming, networks & databases.</p>
+          <span class="card-badge">5 Questions</span>
+        </div>
+
+        <div class="category-card" data-category="geography">
+          <div class="card-icon geography-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          </div>
+          <h3>Geography</h3>
+          <p>World maps, capital cities, borders & landmarks.</p>
+          <span class="card-badge">5 Questions</span>
+        </div>
+
+        <div class="category-card" data-category="history">
+          <div class="card-icon history-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <h3>History</h3>
+          <p>Ancient empires, world wars, and milestones.</p>
+          <span class="card-badge">5 Questions</span>
+        </div>
+      </div>
+
+      <div class="start-actions">
+        <button id="open-creator-btn" class="btn btn-secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+          Create Custom Quiz
+        </button>
+      </div>
+
+      <!-- High Scores / Leaderboard Board -->
+      <div class="leaderboard-section glass-panel">
+        <div class="panel-header">
+          <h2>🏆 Personal Best Scores</h2>
+          <button id="clear-scores" class="text-btn">Clear All</button>
+        </div>
+        <div id="scores-container" class="scores-list">
+          <!-- Populated by JS -->
+          <div class="empty-state">No scores recorded yet. Complete a quiz to see your rank!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game / Playing Screen -->
+    <section id="game-screen" class="view-section">
+      <!-- Game Info Header -->
+      <div class="game-info-bar glass-panel">
+        <div class="quiz-progress-wrapper">
+          <div class="progress-meta">
+            <span id="game-category-tag" class="category-tag">Category</span>
+            <span id="question-index-label" class="progress-text">Question 1 of 5</span>
+          </div>
+          <div class="progress-bar-container">
+            <div id="quiz-progress-bar" class="progress-bar-fill" style="width: 20%;"></div>
+          </div>
+        </div>
+
+        <div class="stats-panel">
+          <div class="stat-item score-stat">
+            <span class="stat-label">Score</span>
+            <span id="score-counter" class="stat-value">0</span>
+          </div>
+          <div class="stat-item streak-stat">
+            <span class="stat-label">Streak</span>
+            <span id="streak-counter" class="stat-value text-glow">🔥 0</span>
+          </div>
+        </div>
+
+        <!-- Timer Circle -->
+        <div class="timer-container">
+          <svg class="timer-svg" width="60" height="60">
+            <circle class="timer-circle-bg" cx="30" cy="30" r="26" />
+            <circle id="timer-circle-fg" class="timer-circle-fg" cx="30" cy="30" r="26" />
+          </svg>
+          <span id="timer-text" class="timer-value">15</span>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card glass-panel" id="question-card">
+        <h2 id="question-text" class="question-text">Loading question text...</h2>
+        
+        <!-- Options & Inputs Holder (Populated dynamically) -->
+        <div id="question-container" class="question-container">
+          <!-- Dynamically populated options / blanks -->
+        </div>
+
+        <!-- Feedback & Explanation Drawer -->
+        <div id="explanation-box" class="explanation-box hidden">
+          <div class="feedback-indicator">
+            <span id="feedback-icon" class="feedback-icon">✔️</span>
+            <span id="feedback-title" class="feedback-title">Correct!</span>
+            <span id="feedback-points" class="feedback-points">+100 pts</span>
+          </div>
+          <p id="explanation-text" class="explanation-text">Detailed explanation text here...</p>
+        </div>
+
+        <!-- Interactive Controls -->
+        <div class="card-controls">
+          <div class="left-controls">
+            <button id="hint-btn" class="btn btn-icon-only tooltip-container" aria-label="Show Hint">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <span id="hint-tooltip" class="tooltip-text">Click for a hint (-15% pts)</span>
+            </button>
+          </div>
+          <div class="right-controls">
+            <button id="skip-btn" class="btn btn-secondary">Skip Question</button>
+            <button id="submit-btn" class="btn btn-primary disabled" disabled>Submit Answer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results / Summary Screen -->
+    <section id="results-screen" class="view-section">
+      <div class="summary-hero glass-panel">
+        <div class="badge-wrapper">
+          <div class="grade-badge" id="grade-badge-circle">
+            <span id="grade-percentage">0%</span>
+          </div>
+        </div>
+        <h1 id="grade-title" class="animate-gradient">Incredible!</h1>
+        <p id="grade-desc">You showed masterclass performance across all subjects.</p>
+      </div>
+
+      <!-- Dashboard Stats -->
+      <div class="dashboard-stats-grid">
+        <div class="glass-panel dashboard-stat">
+          <span class="dash-label">Final Score</span>
+          <span id="dash-score" class="dash-value">1,240</span>
+        </div>
+        <div class="glass-panel dashboard-stat">
+          <span class="dash-label">Correct Answers</span>
+          <span id="dash-accuracy" class="dash-value">4 / 5</span>
+        </div>
+        <div class="glass-panel dashboard-stat">
+          <span class="dash-label">Peak Streak</span>
+          <span id="dash-streak" class="dash-value">🔥 4</span>
+        </div>
+        <div class="glass-panel dashboard-stat">
+          <span class="dash-label">Time Taken</span>
+          <span id="dash-time" class="dash-value">45s</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="results-actions">
+        <button id="retry-btn" class="btn btn-primary">Try Category Again</button>
+        <button id="back-home-btn" class="btn btn-secondary">Choose Another Category</button>
+        <button id="share-score-btn" class="btn btn-secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          Share Score
+        </button>
+      </div>
+
+      <!-- Detailed Review Panel -->
+      <div class="glass-panel review-panel">
+        <div class="panel-header">
+          <h2>🔍 Review Your Answers</h2>
+          <button id="toggle-review-btn" class="text-btn">Show Breakdown</button>
+        </div>
+        <div id="review-container" class="review-list hidden">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Quiz Creator Modal -->
+  <div id="creator-modal" class="modal-overlay hidden">
+    <div class="modal-content glass-panel creator-modal-content">
+      <div class="modal-header">
+        <h2>🛠️ Custom Quiz Creator Studio</h2>
+        <button id="close-creator" class="icon-btn" aria-label="Close Creator">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      
+      <!-- Quiz Title Header -->
+      <div class="creator-title-row">
+        <label for="creator-quiz-title" class="creator-label">Quiz Title:</label>
+        <input type="text" id="creator-quiz-title" class="creator-input" placeholder="My Custom Quiz" value="My Custom Quiz">
+      </div>
+
+      <div class="creator-layout">
+        <!-- Left Sidebar: Questions list -->
+        <aside class="creator-sidebar">
+          <div id="creator-q-list" class="creator-q-list">
+            <!-- Populated dynamically by JS -->
+          </div>
+          <button id="creator-add-q-btn" class="btn btn-secondary" style="width: 100%; margin-top: 10px; padding: 8px 12px; font-size: 0.85rem;">
+            ➕ Add Question
+          </button>
+        </aside>
+
+        <!-- Right Pane: Question Editor Form -->
+        <main class="creator-editor-pane">
+          <div class="form-group">
+            <label for="creator-q-type" class="creator-label">Question Type</label>
+            <select id="creator-q-type" class="creator-select">
+              <option value="single">Single Select (Choice)</option>
+              <option value="multi">Multi-Select (Checkboxes)</option>
+              <option value="blank">Fill in the Blanks</option>
+              <option value="boolean">True / False</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-q-text" class="creator-label">Question Text</label>
+            <textarea id="creator-q-text" class="creator-textarea" placeholder="Type the question here..."></textarea>
+          </div>
+
+          <!-- Dynamic Options Section -->
+          <div class="form-group" id="creator-options-group">
+            <div class="options-header-row">
+              <label class="creator-label">Configure Options</label>
+              <button id="creator-add-opt-btn" class="text-btn" style="font-size: 0.8rem;">+ Add Option</button>
+            </div>
+            <div id="creator-options-container" class="creator-options-container">
+              <!-- Dynamically populated option inputs -->
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="creator-q-hint" class="creator-label">Hint (Optional)</label>
+            <input type="text" id="creator-q-hint" class="creator-input" placeholder="Type a helpful hint...">
+          </div>
+
+          <div class="form-group">
+            <label for="creator-q-explanation" class="creator-label">Explanation</label>
+            <textarea id="creator-q-explanation" class="creator-textarea" placeholder="Explain the correct answer..."></textarea>
+          </div>
+        </main>
+      </div>
+
+      <div class="creator-error-row hidden" id="creator-validation-error">
+        <!-- Validation messages will appear here -->
+      </div>
+
+      <div class="modal-footer creator-footer">
+        <button id="creator-share-btn" class="btn btn-secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          Copy Share Link
+        </button>
+        <button id="creator-play-btn" class="btn btn-primary">Start Playing Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Scripts -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
